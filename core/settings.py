@@ -44,7 +44,9 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
 
     # 
-
+    'rest_framework',
+    'drf_spectacular',
+    # 
     'users',
 ]
 
@@ -146,3 +148,20 @@ LOGIN_REDIRECT_URL= 'index'
 
 # Default Authentication User Model, defined explicitly
 AUTH_USER_MODEL = "users.User"
+
+
+
+REST_FRAMEWORK = {
+    'DEFAULT_AUTHENTICATION_CLASSES': (
+        'rest_framework_simplejwt.authentication.JWTAuthentication',
+    ),
+    'DEFAULT_SCHEMA_CLASS': 'drf_spectacular.openapi.AutoSchema',
+}
+
+SPECTACULAR_SETTINGS = {
+    'TITLE': 'Freelance Project API',
+    'DESCRIPTION': 'This is freelance project description',
+    'VERSION': '1.0.0',
+    'SERVE_INCLUDE_SCHEMA': False,
+    # OTHER SETTINGS
+}

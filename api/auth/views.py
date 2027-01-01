@@ -1,5 +1,5 @@
 from users.models import User
-from api.auth.serializers import FreelancerRegistrationSerializer
+from api.auth.serializers import FreelancerRegistrationSerializer, ClientRegistrationSerializer
 from rest_framework_simplejwt.views import (
     TokenObtainPairView,
     TokenRefreshView,
@@ -16,4 +16,9 @@ class APIRefreshView(TokenRefreshView): ...
 @extend_schema(tags=["SignUp API(s)"])
 class FreelancerRegistrationView(generics.CreateAPIView):
     serializer_class = FreelancerRegistrationSerializer
+    queryset = User.objects.all()
+
+@extend_schema(tags=["SignUp API(s)"])
+class ClientRegistrationView(generics.CreateAPIView):
+    serializer_class = ClientRegistrationSerializer
     queryset = User.objects.all()

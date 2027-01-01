@@ -1,4 +1,4 @@
-from api.auth.views import APILoginView, APIRefreshView, FreelancerRegistrationView
+from api.auth.views import APILoginView, APIRefreshView, FreelancerRegistrationView, ClientRegistrationView
 from django.urls import path
 
 
@@ -8,5 +8,6 @@ urlpatterns = [
 
     # 
     path('freelancer-registration/', FreelancerRegistrationView.as_view(), name="freelancer_registration"),
+    path('client-registration/', ClientRegistrationView.as_view(), name="client_registration"),
     
 ]
